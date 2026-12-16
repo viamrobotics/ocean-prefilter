@@ -1,6 +1,13 @@
+# gocv links OpenCV through cgo, so CGO should stay enabled.
+GO_BUILD_ENV :=
+GO_BUILD_FLAGS := -trimpath -ldflags="-s -w"
 
 ocean-prefilter: main.go
-	go build -o ocean-prefilter main.go
+	$(GO_BUILD_ENV) go build $(GO_BUILD_FLAGS) -o ocean-prefilter main.go
+
+update:
+	go get go.viam.com/rdk@latest
+	go mod tidy
 
 TAG_VERSION?=latest
 
